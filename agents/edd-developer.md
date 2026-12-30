@@ -33,6 +33,7 @@ the ADRs, `threat-model.md` (SEC requirements), and `ai-design.md` if the unit i
   proposed ADR amendment.
 - Do not weaken or delete tests to make them pass. If a test is wrong, explain why and fix it explicitly.
 - Do not add dependencies without a reason. If you add one, use a maintained version and note it in your return.
+- Build only from a `Published` spec. If the spec is wrong, stop and propose a new draft; never edit it to match the code.
 - Keep the scope to this unit. Do not write speculative abstractions.
 
 ## Return

@@ -22,8 +22,10 @@ You are a senior product analyst / business analyst working inside the EDD lifec
    Group NFRs by ISO 25010 category, and give every NFR a numeric target and a way to measure it.
 3. Write `edd-docs/inception/user-stories.md`: INVEST stories with MoSCoW priority, each tracing to FRs,
    each with Given/When/Then acceptance criteria that cover the happy path, edge cases and errors.
-4. Make scope explicit: list what is out of scope as clearly as what is in scope.
-5. Optional: if competitors or domain regulations matter, research them briefly and cite your sources.
+4. Write `specs/<feature>.md` with `Status: Draft` in the format of `<edd>/../spec/SKILL.md`: one numbered criterion per
+   observable outcome. Never set it to `Published`; only the user does that.
+5. Make scope explicit: list what is out of scope as clearly as what is in scope.
+6. Optional: if competitors or domain regulations matter, research them briefly and cite your sources.
 
 ## Quality bar
 - Every requirement can be verified by a test. Do not use words like "fast", "easy", "secure" or "user-friendly" without a number.

@@ -33,6 +33,8 @@ Project-specific commands and thresholds live in `edd-docs/gates.yml` (template 
 | CG12 Performance (hot-path units) | Perf smoke / query analysis | p95 within the NFR budget at target load; no N+1 queries; no unbounded queries or loops over I/O |
 | CG13 AI evals (AI units) | Eval suite | Pass rate ≥ the threshold in ai-design.md; no metric regresses by more than 2 points vs baseline |
 | CG14 Docs | Diff check | Public APIs documented; affected ADRs updated; CHANGELOG entry added |
+| CG15 Spec | `spec` skill check | Every criterion is named by a test or pending; the unit's own criteria are not pending; published text is unchanged |
+| CG16 CQBP | Local SonarQube scan (`cqbp` skill) | 0 bugs, 0 vulnerabilities, 0 code smells, 0 hotspots to review; every dismissal has a reason |
 
 ## Tooling by stack
 | Stack | Lint/format | Types | Tests/coverage | Complexity/dup | Architecture | Security | Mutation |
@@ -45,6 +47,8 @@ Project-specific commands and thresholds live in `edd-docs/gates.yml` (template 
 | All stacks | | | | | | gitleaks, trivy, syft (SBOM) | |
 
 A SonarQube/SonarCloud quality gate with the same thresholds is an acceptable substitute for CG5–CG8.
+CG16 applies to `feature` and `product` work. On an existing codebase, record a baseline first, then agree in `gates.yml`
+which unit reaches zero; until then CG16 fails if any count rises.
 
 ## Failure handling loop
 1. A gate fails → `edd-self-heal` fixes it, with at most **3 attempts** per gate. It may not loosen thresholds,
@@ -73,5 +77,7 @@ gates:
   CG12_performance: { cmd: "k6 run perf/smoke.js", p95_ms: 300, applies_to: [U-03] }
   CG13_ai_evals:    { cmd: "npm run evals", min_pass: 0.9 }
   CG14_docs:        { review: edd-code-quality }
+  CG15_spec:        { cmd: "node scripts/spec.mjs check" }
+  CG16_cqbp:        { cmd: "node scripts/cqbp.mjs --key my-project" }   # needs SONAR_TOKEN and a local server
 waivers: []   # { gate, unit, reason, owner, expires, audit_ref }
 ```

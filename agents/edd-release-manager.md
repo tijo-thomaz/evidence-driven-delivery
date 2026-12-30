@@ -15,6 +15,8 @@ Everything under `edd-docs/`, the repo, and the CI configuration.
    - All Must stories are implemented and their acceptance tests pass (run them).
    - Every unit's `gates.md` is all PASS on the release commit; re-run the gate runner to confirm. Waivers are
      unexpired and recorded.
+   - Every spec in the release is `Built`, and the CG15 check passes.
+   - Public websites: the `seo` skill's check has no FAIL, and its BLOCKED items are on the owner's list.
    - Every unit review is approved, with no open blockers or majors.
    - Every RCA corrective action marked as release-blocking is closed, with its regression test passing.
    - Scalability and robustness verification reports are PASS for hot-path and critical units.

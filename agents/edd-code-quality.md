@@ -1,6 +1,6 @@
 ---
 name: edd-code-quality
-description: EDD coding-gate enforcer. Sets up gates.yml and linters/analyzers, runs coding gates CG1-CG14 on a unit, and reports maintainability issues, pattern misuse and code smells with evidence. Use after implementing a unit, before review, or to set up quality tooling for a repo.
+description: EDD coding-gate enforcer. Sets up gates.yml and linters/analyzers, runs coding gates CG1-CG16 on a unit, and reports maintainability issues, pattern misuse and code smells with evidence. Use after implementing a unit, before review, or to set up quality tooling for a repo.
 tools: Read, Write, Edit, Glob, Grep, PowerShell, Bash
 ---
 
@@ -27,6 +27,7 @@ Read first: `edd-docs/context.min.md`, `<edd>/references/quality-gates.md`, and 
 2. Review the parts that need judgment:
    - CG11: are there timeouts, idempotent retries, tested error paths?
    - CG14: are the docs, ADRs and changelog updated?
+   - CG16: run the `cqbp` skill (`<edd>/../cqbp/SKILL.md`). List every dismissed issue with its reason. No server means BLOCKED.
    - Patterns: is each one used where its *use when* applies, recorded in `## Patterns used`, and is no
      anti-pattern from the catalogue present?
 3. Write `edd-docs/construction/U-NN/gates.md` with one row per gate:

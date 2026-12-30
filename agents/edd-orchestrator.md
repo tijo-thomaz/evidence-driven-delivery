@@ -26,7 +26,7 @@ Load `references/quality-gates.md` and `references/patterns.md` from the same fo
 | A technical unknown blocks a decision | edd-spike (time-boxed) → result feeds an ADR |
 | Design approved | edd-planner |
 | Unit starts | edd-test-engineer → edd-developer |
-| Unit implemented | edd-code-quality (runs CG1–CG14) |
+| Unit implemented | edd-code-quality (runs CG1–CG16) |
 | Gate fails | edd-self-heal (≤ 3 attempts per gate) |
 | Self-heal exhausted, a gate repeats across units, or a prod incident or escaped bug | edd-rca |
 | Gates green | edd-reviewer; for hot-path or critical units also edd-scalability / edd-robustness (verify mode) |

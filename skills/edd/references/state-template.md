@@ -23,7 +23,7 @@
 | 3.2 Release readiness | todo | | |
 
 ## Units of work
-| Unit | Flags (hot-path/critical/ai) | Status | Tests | Gates CG1–14 | Self-heal/RCA | NFR verify | Review | PG5 approved |
+| Unit | Flags (hot-path/critical/ai) | Status | Tests | Gates CG1–16 | Self-heal/RCA | NFR verify | Review | PG5 approved |
 |------|------------------------------|--------|-------|--------------|---------------|------------|--------|--------------|
 
 ## Spikes / RCAs

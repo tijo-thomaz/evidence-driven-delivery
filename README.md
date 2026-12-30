@@ -10,7 +10,7 @@ flowchart LR
     A0[1.0 Codebase audit] --> A1[1.1 Requirements] -->|PG1| A2[1.2 Architecture + scalability/resilience review] -->|PG2| A3[1.3 Security & compliance] -->|PG3| A4[1.4 AI design] --> A5[1.5 Units & plan]
   end
   subgraph C[Construction - per unit]
-    B1[2.1 Tests first] --> B2[2.2 Implement] --> B3{2.3 Coding gates CG1-14}
+    B1[2.1 Tests first] --> B2[2.2 Implement] --> B3{2.3 Coding gates CG1-16}
     B3 -->|fail| H[Self-heal ≤3] -->|still failing| R[RCA] -->|needs decision| U((You))
     H --> B3
     B3 -->|pass| B4[2.4 NFR verify] --> B5[2.5 Review] -->|PG5| B6[Unit done]
@@ -27,6 +27,14 @@ flowchart LR
 Most "AI writes code" workflows skip what makes software production-grade: quantified requirements, written
 architecture decisions, threat models, test-first delivery, measurable quality gates and an operations plan.
 EDD encodes those practices into Claude Code so every project produces the evidence by default.
+
+## Spec-driven
+Every feature starts as a file in `specs/` with numbered, testable criteria:
+
+1. **Draft**: the AI writes it and lists its open questions.
+2. **Publish**: you approve it. The file records who, when, your words and a hash of the text, so a later edit shows.
+3. **Build**: tests that carry the criterion IDs come first. The spec becomes `Built` when every criterion has a test and
+   the gate record exists.
 
 ## Install
 
@@ -53,6 +61,9 @@ Restart Claude Code after installing.
 /edd                       start a project: it asks for intent, users, work type, deploy target, PII?, AI?
 /edd status                where are we? phase, last gate, next step, blockers
 /edd audit                 full audit of an existing codebase: decisions, drawbacks, edge cases, roadmap
+/edd spec                  spec-driven work: draft, publish (only you), build, status
+/edd cqbp                  local SonarQube check with a target of zero
+/edd seo <url>             name-search audit of a public site, with a list of what only you can do
 /edd gates U-02            run coding gates for a unit (with the self-heal -> RCA loop)
 /edd spike <question>      time-boxed investigation that ends in an ADR recommendation
 /edd rca <bug/incident>    blameless root-cause analysis with a regression test and CAPA
@@ -78,7 +89,7 @@ and every artifact. You can stop and resume at any point.
 | | `edd-planner` | Vertical-slice units of work, dependency graph, traceability matrix |
 | Construction | `edd-test-engineer` | Test plan and failing tests first |
 | | `edd-developer` | Implementation that follows the ADRs and patterns |
-| | `edd-code-quality` | `gates.yml`, gate runner, CG1–CG14 results with evidence |
+| | `edd-code-quality` | `gates.yml`, gate runner, CG1–CG16 results with evidence |
 | | `edd-self-heal` | Bounded fixes for failed gates; it may not weaken tests or thresholds |
 | | `edd-rca` | 5 Whys, contributing factors, regression test, preventive actions |
 | | `edd-reviewer` | Correctness, security and design review (runs only once the gates are green) |
@@ -103,6 +114,8 @@ each override needs an ADR:
 | CG12 Performance | p95 within the NFR budget (hot paths) |
 | CG13 AI evals | Pass rate ≥ threshold; no regression > 2 points |
 | CG14 Docs | APIs, ADRs and changelog updated |
+| CG15 Spec | Every criterion has a test; published text unchanged |
+| CG16 CQBP | Local SonarQube: 0 bugs, vulnerabilities, code smells and open hotspots |
 
 There is tooling guidance for Python, TypeScript, Java, .NET and Go. A gate passes only on evidence; a tool that
 can't run marks the gate **BLOCKED**, never PASS.
@@ -117,6 +130,10 @@ skills/edd/references/
   standards.md           ISO 25010/29148, C4, ADR, OWASP ASVS/Top 10/LLM Top 10, NIST SSDF, GDPR, EU AI Act, WCAG
   templates.md           PRD, story, ADR, threat model, unit, review templates
   state-template.md      project state tracker
+skills/spec/             draft -> publish -> build rule, and the CG15 checker
+skills/cqbp/             local SonarQube check (CG16)
+skills/seo/              name-search audit for public sites
+tests/                   tests for the three scripts: node --test "tests/*.test.mjs"
 agents/                  19 edd-* subagents
 ```
 

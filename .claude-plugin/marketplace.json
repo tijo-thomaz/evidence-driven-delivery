@@ -7,7 +7,7 @@
       "name": "edd",
       "source": "./",
       "description": "Evidence-Driven Delivery: gated phases, 19 specialist agents, automated coding gates, patterns, self-heal and RCA.",
-      "version": "2.0.0"
+      "version": "2.1.0"
     }
   ]
 }

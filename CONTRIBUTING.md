@@ -18,5 +18,7 @@ Thanks for helping improve EDD.
 - Update `CHANGELOG.md` and bump the version in `.claude-plugin/plugin.json` and `marketplace.json`.
 
 ## Testing a change
+Run the script tests with `node --test "tests/*.test.mjs"` (Node 21+).
+
 Install locally (`./install.sh` or `install.ps1`), restart Claude Code, and run `/edd` on a small sample
 project at `spike` depth. Describe in your PR what you ran and what changed.
