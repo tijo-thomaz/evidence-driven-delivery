@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, test } from 'node:test';
+import { pathToFileURL } from 'node:url';
 
 const SCRIPT = path.resolve(import.meta.dirname, '../skills/spec/scripts/spec.mjs');
 const SPEC = `# Thing
@@ -96,4 +97,11 @@ test('an ID in a comment is not coverage; an unknown ID fails; a Python name cou
 test('the same ID twice fails', () => {
   put('specs/other.md', SPEC);
   assert.match(run('check').out, /AB-AC-01 is defined twice/);
+});
+
+test('a stamp uses the local calendar day, not the UTC day', () => {
+  const code = `import { localDay } from ${JSON.stringify(pathToFileURL(SCRIPT).href)};
+    console.log(localDay(new Date('2026-12-30T20:00:00Z')), localDay(new Date('2026-12-30T10:00:00Z')));`;
+  const r = spawnSync(process.execPath, ['--input-type=module', '-e', code], { encoding: 'utf8', env: { ...process.env, TZ: 'Asia/Kolkata' } });
+  assert.equal(r.stdout.trim(), '2026-12-31 2026-12-30', r.stderr);
 });
