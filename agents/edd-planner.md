@@ -29,6 +29,7 @@ You are a technical delivery lead. Your job is to plan work that can ship in sma
 ## Rules
 - Each unit must fit within a single focused construction session. Split any unit estimated as L.
 - Retire the riskiest unknowns early: put spikes on risky integrations first.
+- Every unit lists the spec criterion IDs it covers; every active criterion belongs to exactly one unit.
 - Every Must story and every SEC requirement must belong to exactly one unit.
 
 ## Return

@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versioning: [SemVer](https://semver.org/).
 
+## [2.1.0] - 2026-12-31
+### Added
+- `spec` skill: spec-driven rule set (Draft, Published, Built). Only the owner publishes; the file is stamped with the
+  approval and a hash, and a checker links every criterion to a test. New gate CG15.
+- `cqbp` skill: code quality best practice check with SonarQube on the local computer. Target: 0 bugs, 0 vulnerabilities,
+  0 code smells, 0 hotspots to review. New gate CG16.
+- `seo` skill: name-search audit for public sites, with the owner's own steps listed and no claimed rank.
+- `/edd spec`, `/edd cqbp` and `/edd seo` commands, and tests for the three scripts.
+
+### Changed
+- Tests are written only from a published spec, and publishing the spec is part of PG1.
+- The installers copy all four skills.
+
 ## [2.0.0] - 2026-11-23
 ### Changed
 - **Renamed** the project from `claude-aidlc` / "AI-DLC" to **Evidence-Driven Delivery (EDD)**, so it has a distinct
